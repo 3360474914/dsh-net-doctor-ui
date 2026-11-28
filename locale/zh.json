@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "网络诊断（界面版）",
+    "description": "输入框 + 按钮：输入域名点「开始诊断」，直接给出断在哪一层；同时支持 /netd 命令与模型调用。",
+    "detail": "docs/DETAIL.md"
+  }
+}

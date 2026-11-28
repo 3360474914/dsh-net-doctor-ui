@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Net doctor",
+    "description": "Tells you which layer broke when a site will not open: DNS, TCP, TLS, HTTP, or the proxy in between.",
+    "detail": "docs/DETAIL.md"
+  }
+}
