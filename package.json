@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": false,
   "type": "module",
-  "description": "分层网络诊断（UI 版）：输入框 + 按钮，也支持 /netd 命令与模型调用。",
+  "description": "Layered network diagnosis with an in-app input box: type a host, press a button, get the failing layer. Also ships the /netd command and the net_doctor tool.",
   "license": "MIT",
   "exports": {
     ".": "./index.js",
@@ -14,12 +14,14 @@
   "files": [
     "index.js",
     "client.js",
-    "lib/probe.js",
+    "lib/*.js",
     "cordis.patch.yml",
     "locale/*.json",
     "docs",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "LICENSE",
+    "screenshots.json"
   ],
   "dsh": {
     "bundle": {
@@ -28,10 +30,15 @@
     "client": {
       "platform": "web",
       "immediately": true,
-      "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
     }
   },
   "engines": {
     "node": ">=20"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": ">=0.0.1-rc.1 <0.1.0 || >=0.1.0-rc.1 <0.2.0-0"
   }
 }
