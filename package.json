@@ -1,6 +1,6 @@
 {
   "name": "dsh-net-doctor-ui",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": false,
   "type": "module",
   "description": "Layered network diagnosis with an in-app input box: type a host, press a button, get the failing layer. Also ships the /netd command and the net_doctor tool.",
@@ -40,6 +40,6 @@
     "node": ">=20"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-tools": ">=0.0.1-rc.1 <1.0.0-0 || >=1.0.0-rc.1 <2.0.0-0"
+    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.1 <1.0.0-0 || >=1.0.0-rc.1 <2.0.0-0"
   }
 }
