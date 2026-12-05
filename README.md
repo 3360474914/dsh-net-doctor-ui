@@ -80,15 +80,15 @@ DNS 13ms ｜ 端口不通
 
 ## 兼容的 DSH 版本
 
-插件声明 `peerDependencies: @deepseek-ai/dsh-tools >=0.0.1-rc.1 <1.0.0-0 || >=1.0.0-rc.1 <2.0.0-0`，覆盖 **0.0.x 到 1.x 的全部内核版本**（含预发布），所以不会被 DSH 的版本检查拦下。
+插件声明 `peerDependencies: @deepseek-ai/dsh-tools >=0.2.0-rc.1 <1.0.0-0 || >=1.0.0-rc.1 <2.0.0-0`：**面向当前最新的 DSH 0.2.x 及以后（含未来 1.x）**。
 
 | DSH 运行时 | 结果 | 说明 |
 |---|---|---|
-| 0.0.x ~ 1.x（含 -rc） | ✅ 可安装 | 兼容检查按内核版本比对，跨小版本均放行 |
-| 0.2.2-rc.5（本机实测） | ✅ 已安装并激活 | `plugin_manager install_bundle` → `application: applied` |
-| 缺少 `commands` 服务的旧版本 | ✅ 工具仍可用 | 命令入口改为可选注入，缺失时自动降级，不影响 `net_doctor` |
+| 0.2.2-rc.5（当前最新，本机实测） | ✅ 已安装并激活 | `install_bundle` → `application: applied` |
+| 0.2.x 其他版本 / 未来 1.x | ✅ 声明支持 | 兼容检查按内核版本比对，落在范围内 |
+| 0.0.x / 0.1.x（旧版） | ⚠️ 未声明 | 安装会被 DSH 版本检查拦下；需要旧版支持可用 1.1.0 |
 
-**降级行为**：老版本若没有 `commands` 服务，`/netd` 不会注册，插件只提供 `net_doctor` 工具，其他功能不变。
+**降级行为**：若运行环境没有 `commands` 服务，`/netd` 不注册，插件只提供 `net_doctor` 工具，其余功能不变。
 ## 安装
 
 ```bash
