@@ -78,6 +78,17 @@ DNS 13ms ｜ 端口不通
 
 纯 Node 内置模块（`dns/promises`、`net`、`tls`、`http`、`https`），无原生依赖、无编译，**Windows / macOS / Linux 一致**，Node >= 20。
 
+## 兼容的 DSH 版本
+
+插件声明 `peerDependencies: @deepseek-ai/dsh-tools >=0.0.1-rc.1 <1.0.0-0 || >=1.0.0-rc.1 <2.0.0-0`，覆盖 **0.0.x 到 1.x 的全部内核版本**（含预发布），所以不会被 DSH 的版本检查拦下。
+
+| DSH 运行时 | 结果 | 说明 |
+|---|---|---|
+| 0.0.x ~ 1.x（含 -rc） | ✅ 可安装 | 兼容检查按内核版本比对，跨小版本均放行 |
+| 0.2.2-rc.5（本机实测） | ✅ 已安装并激活 | `plugin_manager install_bundle` → `application: applied` |
+| 缺少 `commands` 服务的旧版本 | ✅ 工具仍可用 | 命令入口改为可选注入，缺失时自动降级，不影响 `net_doctor` |
+
+**降级行为**：老版本若没有 `commands` 服务，`/netd` 不会注册，插件只提供 `net_doctor` 工具，其他功能不变。
 ## 安装
 
 ```bash
